@@ -1,0 +1,115 @@
+{
+  "name": "tfidf_logreg",
+  "dev": {
+    "macro_f1": 0.49342882478646743,
+    "micro_f1": 0.5465169122898137,
+    "exact_match": 0.31994102469590857
+  },
+  "test": {
+    "macro_f1": 0.46553274194413624,
+    "micro_f1": 0.5400811280664477,
+    "exact_match": 0.2964805601621522,
+    "per_label_f1": {
+      "admiration": 0.6401414677276747,
+      "amusement": 0.7868284228769498,
+      "anger": 0.4470588235294118,
+      "annoyance": 0.31671554252199413,
+      "approval": 0.2821576763485477,
+      "caring": 0.2801120448179272,
+      "confusion": 0.4,
+      "curiosity": 0.5161290322580645,
+      "desire": 0.4413793103448276,
+      "disappointment": 0.2463768115942029,
+      "disapproval": 0.33178654292343385,
+      "disgust": 0.46078431372549017,
+      "embarrassment": 0.4307692307692308,
+      "excitement": 0.33962264150943394,
+      "fear": 0.61,
+      "gratitude": 0.9172714078374455,
+      "grief": 0.25,
+      "joy": 0.5738161559888579,
+      "love": 0.7719298245614035,
+      "nervousness": 0.2777777777777778,
+      "optimism": 0.5534246575342465,
+      "pride": 0.48,
+      "realization": 0.29878048780487804,
+      "relief": 0.08333333333333333,
+      "remorse": 0.6496815286624203,
+      "sadness": 0.5187713310580204,
+      "surprise": 0.475177304964539,
+      "neutral": 0.655091103965702
+    }
+  },
+  "test_at_0.5": {
+    "macro_f1": 0.4221970384205208,
+    "micro_f1": 0.5654989208035862,
+    "exact_match": 0.4943799520913949
+  },
+  "thresholds": {
+    "admiration": 0.2,
+    "amusement": 0.15,
+    "anger": 0.15,
+    "annoyance": 0.1,
+    "approval": 0.1,
+    "caring": 0.1,
+    "confusion": 0.15,
+    "curiosity": 0.15,
+    "desire": 0.15,
+    "disappointment": 0.15,
+    "disapproval": 0.1,
+    "disgust": 0.2,
+    "embarrassment": 0.1,
+    "excitement": 0.1,
+    "fear": 0.05,
+    "gratitude": 0.35,
+    "grief": 0.05,
+    "joy": 0.15,
+    "love": 0.15,
+    "nervousness": 0.1,
+    "optimism": 0.2,
+    "pride": 0.05,
+    "realization": 0.1,
+    "relief": 0.05,
+    "remorse": 0.05,
+    "sadness": 0.2,
+    "surprise": 0.15,
+    "neutral": 0.25
+  },
+  "negation": {
+    "all": {
+      "n_probes": 327,
+      "n_detected": 267,
+      "persistence": 0.8876404494382022,
+      "mean_prob_drop": 0.16738900973182633
+    },
+    "template": {
+      "n_probes": 127,
+      "n_detected": 90,
+      "persistence": 0.9222222222222223,
+      "mean_prob_drop": 0.1003281186764302
+    },
+    "test": {
+      "n_probes": 200,
+      "n_detected": 177,
+      "persistence": 0.8700564971751412,
+      "mean_prob_drop": 0.2014877678955871
+    }
+  },
+  "system": "tfidf_logreg",
+  "C_search": [
+    {
+      "C": 1.0,
+      "dev_macro_f1": 0.4933410870988238
+    },
+    {
+      "C": 4.0,
+      "dev_macro_f1": 0.49342882478646743
+    },
+    {
+      "C": 10.0,
+      "dev_macro_f1": 0.48539350598580217
+    }
+  ],
+  "train_seconds": 237.86039876937866,
+  "n_probes": 327
+}
