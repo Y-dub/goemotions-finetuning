@@ -23,7 +23,8 @@ def load_results(res_dir: Path):
     out = {}
     for path in sorted(res_dir.glob("*.json")):
         r = json.loads(path.read_text())
-        if r.get("name", "").startswith("smoke"):
+        # Only per-system result files; skip bootstrap.json and smoke-test runs
+        if "test" not in r or "name" not in r or r["name"].startswith("smoke"):
             continue
         r["_probs"] = np.load(res_dir / f"{r['name']}_probs.npz")["test"]
         out[r["name"]] = r
