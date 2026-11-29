@@ -1,0 +1,149 @@
+{
+  "name": "distilbert_full",
+  "dev": {
+    "macro_f1": 0.522452190225715,
+    "micro_f1": 0.6051282051282051,
+    "exact_match": 0.41669738297088094
+  },
+  "test": {
+    "macro_f1": 0.5091793460811009,
+    "micro_f1": 0.597835374537169,
+    "exact_match": 0.40187949143173024,
+    "per_label_f1": {
+      "admiration": 0.6839481555333998,
+      "amusement": 0.8206039076376554,
+      "anger": 0.5,
+      "annoyance": 0.37055837563451777,
+      "approval": 0.4079382579933848,
+      "caring": 0.3987341772151899,
+      "confusion": 0.4896755162241888,
+      "curiosity": 0.5726027397260274,
+      "desire": 0.5061728395061729,
+      "disappointment": 0.31137724550898205,
+      "disapproval": 0.39938556067588327,
+      "disgust": 0.5306122448979592,
+      "embarrassment": 0.4,
+      "excitement": 0.43,
+      "fear": 0.5922330097087378,
+      "gratitude": 0.9210526315789473,
+      "grief": 0.0,
+      "joy": 0.6006006006006006,
+      "love": 0.8165680473372781,
+      "nervousness": 0.41025641025641024,
+      "optimism": 0.5853658536585366,
+      "pride": 0.4,
+      "realization": 0.25757575757575757,
+      "relief": 0.41379310344827586,
+      "remorse": 0.6666666666666666,
+      "sadness": 0.5466666666666666,
+      "surprise": 0.53125,
+      "neutral": 0.6933839222195873
+    }
+  },
+  "test_at_0.5": {
+    "macro_f1": 0.4523750332468535,
+    "micro_f1": 0.600452602464169,
+    "exact_match": 0.5288372950064493
+  },
+  "thresholds": {
+    "admiration": 0.6,
+    "amusement": 0.45,
+    "anger": 0.25,
+    "annoyance": 0.15,
+    "approval": 0.15,
+    "caring": 0.3,
+    "confusion": 0.3,
+    "curiosity": 0.3,
+    "desire": 0.15,
+    "disappointment": 0.15,
+    "disapproval": 0.15,
+    "disgust": 0.3,
+    "embarrassment": 0.35,
+    "excitement": 0.25,
+    "fear": 0.1,
+    "gratitude": 0.7,
+    "grief": 0.05,
+    "joy": 0.45,
+    "love": 0.55,
+    "nervousness": 0.1,
+    "optimism": 0.3,
+    "pride": 0.05,
+    "realization": 0.15,
+    "relief": 0.05,
+    "remorse": 0.1,
+    "sadness": 0.4,
+    "surprise": 0.1,
+    "neutral": 0.25
+  },
+  "negation": {
+    "all": {
+      "n_probes": 327,
+      "n_detected": 286,
+      "persistence": 0.26573426573426573,
+      "mean_prob_drop": 0.5759320855140686
+    },
+    "template": {
+      "n_probes": 127,
+      "n_detected": 108,
+      "persistence": 0.25,
+      "mean_prob_drop": 0.5601696372032166
+    },
+    "test": {
+      "n_probes": 200,
+      "n_detected": 178,
+      "persistence": 0.2752808988764045,
+      "mean_prob_drop": 0.5854958295822144
+    }
+  },
+  "system": "finetune",
+  "config": {
+    "model_name": "distilbert-base-uncased",
+    "max_len": 64,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "lr": 5e-05,
+    "epochs": 3,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "lora": false,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.1,
+    "seed": 42,
+    "fp16": true,
+    "max_steps": null
+  },
+  "n_train": 43410,
+  "n_probes": 327,
+  "history": [
+    {
+      "epoch": 1,
+      "step": 1357,
+      "train_loss": 0.1538410767418562,
+      "dev_loss": 0.08808208509968152,
+      "elapsed_s": 80.7
+    },
+    {
+      "epoch": 2,
+      "step": 2714,
+      "train_loss": 0.0812735231230677,
+      "dev_loss": 0.08384210211827313,
+      "elapsed_s": 160.8
+    },
+    {
+      "epoch": 3,
+      "step": 4071,
+      "train_loss": 0.06692862195391668,
+      "dev_loss": 0.0845694293607236,
+      "elapsed_s": 241.6
+    }
+  ],
+  "best_dev_loss": 0.08384210211827313,
+  "train_seconds": 241.6860158443451,
+  "steps": 4071,
+  "device": "cuda",
+  "total_params": 66975004,
+  "trainable_params": 66975004,
+  "trainable_share": 1.0
+}

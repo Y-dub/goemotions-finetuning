@@ -1,0 +1,149 @@
+{
+  "name": "roberta_full",
+  "dev": {
+    "macro_f1": 0.5034817898093163,
+    "micro_f1": 0.6113468037678866,
+    "exact_match": 0.4284924437891633
+  },
+  "test": {
+    "macro_f1": 0.475834579398967,
+    "micro_f1": 0.6035528596187175,
+    "exact_match": 0.41993735028560897,
+    "per_label_f1": {
+      "admiration": 0.7134615384615385,
+      "amusement": 0.8333333333333334,
+      "anger": 0.4938875305623472,
+      "annoyance": 0.38434163701067614,
+      "approval": 0.4520048602673147,
+      "caring": 0.4642857142857143,
+      "confusion": 0.4265927977839335,
+      "curiosity": 0.5807327001356852,
+      "desire": 0.4857142857142857,
+      "disappointment": 0.33519553072625696,
+      "disapproval": 0.4227129337539432,
+      "disgust": 0.43564356435643564,
+      "embarrassment": 0.35294117647058826,
+      "excitement": 0.4134078212290503,
+      "fear": 0.6549707602339181,
+      "gratitude": 0.9255474452554745,
+      "grief": 0.0,
+      "joy": 0.6208955223880597,
+      "love": 0.8127340823970037,
+      "nervousness": 0.25925925925925924,
+      "optimism": 0.5692695214105793,
+      "pride": 0.0,
+      "realization": 0.18536585365853658,
+      "relief": 0.0,
+      "remorse": 0.6853146853146853,
+      "sadness": 0.5506329113924051,
+      "surprise": 0.574468085106383,
+      "neutral": 0.6906546726636682
+    }
+  },
+  "test_at_0.5": {
+    "macro_f1": 0.45417741956641994,
+    "micro_f1": 0.6004039723952197,
+    "exact_match": 0.5314169891284319
+  },
+  "thresholds": {
+    "admiration": 0.5,
+    "amusement": 0.4,
+    "anger": 0.3,
+    "annoyance": 0.2,
+    "approval": 0.2,
+    "caring": 0.2,
+    "confusion": 0.25,
+    "curiosity": 0.25,
+    "desire": 0.35,
+    "disappointment": 0.15,
+    "disapproval": 0.2,
+    "disgust": 0.35,
+    "embarrassment": 0.2,
+    "excitement": 0.35,
+    "fear": 0.35,
+    "gratitude": 0.7,
+    "grief": 0.05,
+    "joy": 0.3,
+    "love": 0.25,
+    "nervousness": 0.1,
+    "optimism": 0.2,
+    "pride": 0.05,
+    "realization": 0.25,
+    "relief": 0.05,
+    "remorse": 0.25,
+    "sadness": 0.3,
+    "surprise": 0.4,
+    "neutral": 0.25
+  },
+  "negation": {
+    "all": {
+      "n_probes": 327,
+      "n_detected": 287,
+      "persistence": 0.1986062717770035,
+      "mean_prob_drop": 0.5753042697906494
+    },
+    "template": {
+      "n_probes": 127,
+      "n_detected": 112,
+      "persistence": 0.13392857142857142,
+      "mean_prob_drop": 0.5568044781684875
+    },
+    "test": {
+      "n_probes": 200,
+      "n_detected": 175,
+      "persistence": 0.24,
+      "mean_prob_drop": 0.587144136428833
+    }
+  },
+  "system": "finetune",
+  "config": {
+    "model_name": "roberta-base",
+    "max_len": 64,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "lr": 3e-05,
+    "epochs": 3,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "lora": false,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.1,
+    "seed": 42,
+    "fp16": true,
+    "max_steps": null
+  },
+  "n_train": 43410,
+  "n_probes": 327,
+  "history": [
+    {
+      "epoch": 1,
+      "step": 1357,
+      "train_loss": 0.16361606862619982,
+      "dev_loss": 0.09505437899461937,
+      "elapsed_s": 148.4
+    },
+    {
+      "epoch": 2,
+      "step": 2714,
+      "train_loss": 0.08914575882288642,
+      "dev_loss": 0.08611887362913387,
+      "elapsed_s": 299.1
+    },
+    {
+      "epoch": 3,
+      "step": 4071,
+      "train_loss": 0.0779390097136419,
+      "dev_loss": 0.084541223881639,
+      "elapsed_s": 446.3
+    }
+  ],
+  "best_dev_loss": 0.084541223881639,
+  "train_seconds": 446.7117121219635,
+  "steps": 4071,
+  "device": "cuda",
+  "total_params": 124667164,
+  "trainable_params": 124667164,
+  "trainable_share": 1.0
+}

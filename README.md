@@ -38,28 +38,37 @@ label, so this is **multi-label** classification (28 sigmoid outputs, not a soft
 
 ## Results
 
-### Baseline (run locally, CPU, 4 minutes)
+All four systems were scored the same way: thresholds tuned on dev, then frozen for the 5,427 test comments.
+The baseline ran on CPU; the transformers ran on a Colab T4 GPU for 3 epochs each.
 
-| System | Test macro-F1 | Micro-F1 | Macro-F1 at 0.5 | Negation persistence: templates / real comments |
-|---|---|---|---|---|
-| TF-IDF + logistic regression | **0.466** | 0.540 | 0.422 | **92% / 87%** |
-
-- **The baseline is strong on F1.** For comparison, the GoEmotions paper reported 0.46 macro F1 for
-  fine-tuned BERT-base. Gratitude (F1 0.92), amusement (0.79) and love (0.77) are carried by obvious
-  keywords ("thanks", "lol", "love").
-- **It fails the negation test.** When the baseline detects an emotion in "I am grateful.", it still
-  predicts it for "I am not grateful." 92% of the time. On average, negation lowers the probability by
-  only 0.10.
-- **The weakest labels are subtle ones:** relief (0.08), disappointment (0.25), grief (0.25) and
-  nervousness (0.28). These are emotions people express indirectly rather than name.
-
-### Fine-tuned transformers (GPU, Colab notebook)
-
-<!-- Filled in from results/summary.md after running notebooks/colab_finetune.ipynb -->
-_Run the notebook (about 30 minutes on a free T4), then paste `results/summary.md` here and commit
-`docs/comparison.png`._
+| System | Test macro-F1 | Micro-F1 | Macro-F1 at 0.5 | Δ macro-F1 vs baseline (95% CI) | Negation persistence: templates / real comments | Trainable params | Train time |
+|---|---|---|---|---|---|---|---|
+| TF-IDF + logistic regression | 0.466 | 0.540 | 0.422 | – | 92% / 87% | – | 4.4 min (CPU) |
+| RoBERTa-base, full fine-tune | 0.476 | **0.604** | 0.454 | +0.010 (−0.012 to +0.034) | **13%** / **24%** | 124.7M | 7.4 min |
+| DistilBERT, full fine-tune | 0.509 | 0.598 | 0.452 | +0.044 (+0.020 to +0.066) | 25% / 28% | 67.0M | 4.0 min |
+| DistilBERT + LoRA (r=16) | **0.518** | 0.597 | **0.494** | **+0.053 (+0.033 to +0.073)** | 20% / 57% | 0.9M | 2.1 min |
 
 ![comparison](docs/comparison.png)
+
+**What this shows**
+
+- **Fine-tuning mainly fixed negation, not overall F1.** When the baseline detects an emotion in
+  "I am grateful.", it still predicts it for "I am not grateful." 92% of the time. The fine-tuned models
+  do so 13–25% of the time. The F1 gains are real but smaller: +0.04 to +0.05 macro-F1 for DistilBERT,
+  with confidence intervals that exclude zero.
+- **LoRA matched full fine-tuning while training 1.4% of the parameters.** DistilBERT + LoRA trained 0.9M
+  of 67M parameters in half the time, and scored slightly higher on macro-F1 (0.518 vs 0.509). The
+  gap between them (0.009) is much smaller than the gap to the baseline and was not tested directly, so treat them as equal.
+- **LoRA was weaker on real negated comments** (57% persistence vs 28% for full fine-tuning), although it
+  handled the clean template pairs about as well. Updating only a few attention matrices seems to capture the
+  simple "not + emotion" pattern but not the messier ways people negate in real text.
+- **RoBERTa had the best micro-F1 and the best negation handling, but its macro-F1 gain is not
+  significant** (the CI includes zero). Micro-F1 is dominated by common labels and macro-F1 weights rare ones
+  equally, so RoBERTa did well on common emotions and poorly on rare ones. It was run with a single
+  learning rate (3e-5) and 3 epochs. It is probably under-tuned rather than a worse model, and is the first
+  thing to revisit.
+- **The baseline is a strong bar on F1.** At 0.466 it matches the 0.46 macro-F1 the GoEmotions paper
+  reported for fine-tuned BERT-base, partly because per-label threshold tuning helps every system.
 
 ## Run it
 
